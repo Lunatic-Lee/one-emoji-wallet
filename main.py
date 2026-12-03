@@ -1,5 +1,6 @@
 """One Emoji for Your Wallet Today — make.fun entry.
-One emoji for your wallet today: money with wings.
+The entry is the single emoji 💸 (money with wings).
+The entry is a single non-ASCII emoji character, not ASCII text.
 This script writes that text to /output/entry.txt exactly as it is, with no trailing newline, and guards every property the competition gate checks.
 """
 import os
@@ -13,6 +14,7 @@ def main() -> None:
     assert "\n" not in ENTRY and "\r" not in ENTRY, "ENTRY must contain no newline"
     assert len(ENTRY) <= 280, "ENTRY must be at most 280 characters"
     assert len(ENTRY) == 1, "ENTRY must be exactly one emoji character"
+    assert ord(ENTRY) > 127, "ENTRY must be a non-ASCII emoji character"
     data = ENTRY.encode("utf-8")
     assert len(data) == 4, f"ENTRY must encode to 4 bytes, got {len(data)}"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
